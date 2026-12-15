@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.MixinEnvironment;
 
 /**
  * Stands in front of tall grass with a pig behind it and checks that the crosshair targets the
- * pig, that attacking hurts it, and that solid blocks and out-of-reach mobs still behave as in vanilla.
+ * pig, that attacking hurts it, and that solid blocks, including glass behind the grass, and out-of-reach mobs still behave as in vanilla.
  */
 public class SwingThroughClientTest implements FabricClientGameTest {
 	private static final BlockPos GRASS = new BlockPos(0, 100, 1);
@@ -75,6 +75,20 @@ public class SwingThroughClientTest implements FabricClientGameTest {
 			check(context.computeOnClient(mc -> mc.hitResult instanceof BlockHitResult hit
 					&& hit.getType() == HitResult.Type.BLOCK
 					&& mc.level.getBlockState(hit.getBlockPos()).is(Blocks.TALL_GRASS)), "a pig out of reach leaves the tall grass targeted");
+
+			// Grass, then glass, then a pig inside reach: the glass still blocks the swing.
+			server.runCommand("fill 0 100 0 0 101 2 air");
+			server.runCommand("setblock 0 100 0 tall_grass[half=lower]");
+			server.runCommand("setblock 0 101 0 tall_grass[half=upper]");
+			server.runCommand("fill 0 100 1 0 101 1 glass");
+			server.runCommand("tp @a 0.5 100 -0.3 0 0");
+			server.runCommand("tp @e[type=pig] 0.5 100 2.5");
+			context.waitTicks(5);
+			aimAtPig(context);
+			check(context.computeOnClient(mc -> mc.hitResult instanceof BlockHitResult hit
+					&& hit.getType() == HitResult.Type.BLOCK
+					&& mc.level.getBlockState(hit.getBlockPos()).is(Blocks.TALL_GRASS)), "glass behind the grass still blocks a pig inside reach");
+			context.takeScreenshot("swingthrough-grass-glass-pig");
 		}
 	}
 
