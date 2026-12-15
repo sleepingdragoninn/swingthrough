@@ -18,7 +18,7 @@ Thanks to this implementation, the block outline will also disappear while you'r
 
 #### Technical Notes
 
-This mod is comprised of a [single mixin](https://github.com/sisby-folk/swingthrough/blob/1.19/src/main/java/folk/sisby/swingthrough/mixin/client/GameRendererMixin.java) with about 4 lines of meaningful code:
+This mod is comprised of a [single mixin](https://github.com/sisby-folk/swingthrough/blob/1.21/src/main/java/folk/sisby/swingthrough/mixin/client/LocalPlayerMixin.java) with about 4 lines of meaningful code:
 
 - 2 lines to use the full entity targeting range if the block meets the conditions
 - 2 lines to discard the block target if the full range was used and the entity meets the conditions
