@@ -1,15 +1,15 @@
 [versions]
-loom = "1.7.+"
-githubRelease = "2.4.1"
+loom = "1.19-SNAPSHOT"
+githubRelease = "2.5.2"
 minotaur = "2.+"
 curse = "1.1.+"
 
-mc = "1.21"
-fl = "0.15.11"
-yarn = "1.21+build.9"
+mc = "26.4"
+fl = "0.20.1"
+fapi = "0.169.4+26.4"
 
 [plugins]
-loom = { id = "fabric-loom", version.ref = "loom" }
+loom = { id = "net.fabricmc.fabric-loom", version.ref = "loom" }
 githubRelease = { id = "com.github.breadmoirai.github-release", version.ref = "githubRelease" }
 minotaur = { id = "com.modrinth.minotaur", version.ref = "minotaur" }
 curse = { id = "net.darkhax.curseforgegradle", version.ref = "curse" }
@@ -17,4 +17,4 @@ curse = { id = "net.darkhax.curseforgegradle", version.ref = "curse" }
 [libraries]
 mc = { group = "mojang", name = "minecraft", version.ref = "mc" }
 fl = { group = "net.fabricmc", name = "fabric-loader", version.ref = "fl" }
-yarn = { group = "net.fabricmc", name = "yarn", version.ref = "yarn" }
+fapi = { group = "net.fabricmc.fabric-api", name = "fabric-api", version.ref = "fapi" }
